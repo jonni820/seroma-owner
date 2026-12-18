@@ -1,0 +1,23 @@
+# Tugas berjadual percuma (GitHub Actions):
+# - proses barisan e-mel setiap 15 minit
+# - sandaran automasi harian (jika pg_cron tidak aktif)
+# - juga mengelakkan projek Supabase percuma "paused" kerana tidak aktif
+# Tetapan diperlukan di GitHub > Settings > Secrets and variables > Actions:
+#   SITE_URL     (cth: https://seroma.netlify.app)
+#   CRON_SECRET  (sama seperti dalam tetapan hos)
+name: seroma-cron
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+    - cron: "10 16 * * *"   # 00:10 waktu Malaysia
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    if: ${{ vars.CRON_ENABLED == 'true' }}
+    steps:
+      - name: Barisan e-mel
+        run: curl -fsS -X POST -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.SITE_URL }}/api/v1/cron/email"
+      - name: Automasi harian (sandaran)
+        if: github.event.schedule == '10 16 * * *'
+        run: curl -fsS -X POST -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.SITE_URL }}/api/v1/cron/automation?job=daily"

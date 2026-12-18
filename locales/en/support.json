@@ -1,0 +1,32 @@
+{
+  "title": "Support Centre",
+  "intro": "Send a question or complaint. Every ticket automatically gets a reference number.",
+  "new": "New ticket",
+  "category": "Category",
+  "subject": "Subject",
+  "message": "Message",
+  "complaint": "This is a complaint",
+  "attachment": "Evidence attachment (optional)",
+  "submit": "Submit ticket",
+  "myTickets": "My tickets",
+  "empty": "No tickets.",
+  "created": "Ticket {no} received.",
+  "reply": "Reply",
+  "staff": "SEROMA team",
+  "system": "System",
+  "you": "You",
+  "loginFirst": "Log in to submit a support ticket.",
+  "resolution": "Resolution",
+  "attachments": "Attachments",
+  "cat": {
+    "account": "Account",
+    "membership": "Membership",
+    "payment": "Payment",
+    "product": "Product",
+    "seller": "Seller",
+    "commission": "Commission",
+    "technical_issue": "Technical issue",
+    "forum": "Forum",
+    "other": "Other"
+  }
+}

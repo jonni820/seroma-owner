@@ -1,0 +1,32 @@
+{
+  "title": "Pusat Bantuan",
+  "intro": "Hantar soalan atau aduan. Setiap tiket menerima nombor rujukan secara automatik.",
+  "new": "Tiket baharu",
+  "category": "Kategori",
+  "subject": "Subjek",
+  "message": "Mesej",
+  "complaint": "Ini ialah aduan",
+  "attachment": "Lampiran bukti (pilihan)",
+  "submit": "Hantar tiket",
+  "myTickets": "Tiket saya",
+  "empty": "Tiada tiket.",
+  "created": "Tiket {no} diterima.",
+  "reply": "Balas",
+  "staff": "Pasukan SEROMA",
+  "system": "Sistem",
+  "you": "Anda",
+  "loginFirst": "Log masuk untuk menghantar tiket sokongan.",
+  "resolution": "Penyelesaian",
+  "attachments": "Lampiran",
+  "cat": {
+    "account": "Akaun",
+    "membership": "Keahlian",
+    "payment": "Bayaran",
+    "product": "Produk",
+    "seller": "Penjual",
+    "commission": "Komisen",
+    "technical_issue": "Masalah teknikal",
+    "forum": "Forum",
+    "other": "Lain-lain"
+  }
+}

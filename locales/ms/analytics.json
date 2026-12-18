@@ -1,0 +1,19 @@
+{
+  "range": "Julat tarikh",
+  "today": "Hari ini",
+  "yesterday": "Semalam",
+  "d7": "7 hari lepas",
+  "d30": "30 hari lepas",
+  "d90": "90 hari lepas",
+  "topPages": "Halaman teratas",
+  "devices": "Kategori peranti",
+  "sources": "Sumber trafik",
+  "daily": "Pelawat harian (anggaran unik)",
+  "topProducts": "Produk teratas",
+  "topStores": "Kedai teratas",
+  "estimateNote": "Angka pelawat unik dan pelawat aktif adalah anggaran.",
+  "privacyNote": "Tiada alamat IP mentah disimpan. Bot ditapis. Data mentah dipadam selepas tempoh simpanan.",
+  "notSales": "Paparan dan klik bukan jualan.",
+  "views": "Paparan",
+  "clicks": "Klik"
+}

@@ -1,0 +1,19 @@
+{
+  "range": "Date range",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "d7": "Last 7 days",
+  "d30": "Last 30 days",
+  "d90": "Last 90 days",
+  "topPages": "Top pages",
+  "devices": "Device categories",
+  "sources": "Traffic sources",
+  "daily": "Daily visitors (estimated unique)",
+  "topProducts": "Top products",
+  "topStores": "Top stores",
+  "estimateNote": "Unique and live visitor numbers are estimates.",
+  "privacyNote": "No raw IP addresses are stored. Bots are filtered. Raw data is deleted after the retention period.",
+  "notSales": "Views and clicks are not sales.",
+  "views": "Views",
+  "clicks": "Clicks"
+}
