@@ -115,7 +115,7 @@ declare days int := coalesce((setting('trending_period_days','7'))::text::int, 7
         gem_days int := coalesce((setting('hidden_gems_new_seller_days','180'))::text::int, 180);
         n int;
 begin
-  delete from product_discovery_rankings;
+  delete from product_discovery_rankings where true;  -- Supabase pg_safeupdate menolak DELETE tanpa WHERE
   create temp table pub on commit drop as
     select p.* from products p where p.status = 'published' and p.deleted_at is null and seller_is_listable(p.seller_id);
 
