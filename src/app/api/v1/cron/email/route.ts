@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
   const sb = createServiceClient();
   const { data: rows } = await sb.from("notification_delivery_logs").select("*").eq("status", "queued").lte("next_attempt_at", new Date().toISOString()).order("created_at").limit(50);
   const key = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM ?? "SEROMA <onboarding@resend.dev>";
+  const from = process.env.EMAIL_FROM || "SEROMA <onboarding@resend.dev>";
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "";
   let sent = 0, failed = 0;
   for (const r of rows ?? []) {
