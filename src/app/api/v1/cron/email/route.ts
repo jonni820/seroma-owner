@@ -10,7 +10,8 @@ import { cronAuthorized } from "@/lib/cron";
 export async function POST(req: NextRequest) {
   if (!cronAuthorized(req)) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const sb = createServiceClient();
-  const { data: rows } = await sb.from("notification_delivery_logs").select("*").eq("status", "queued").lte("next_attempt_at", new Date().toISOString()).order("created_at").limit(50);
+  const { data: rows, error: qErr } = await sb.from("notification_delivery_logs").select("*").eq("status", "queued").lte("next_attempt_at", new Date().toISOString()).order("created_at").limit(50);
+  if (qErr) return NextResponse.json({ error: qErr.message }, { status: 500 });
   const key = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM || "SEROMA <onboarding@resend.dev>";
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "";
