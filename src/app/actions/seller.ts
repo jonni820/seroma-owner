@@ -56,7 +56,7 @@ export async function saveProduct(_: Result | null, fd: FormData): Promise<Resul
     description_ms: strOrNull(fd, "description_ms", 5000), description_en: strOrNull(fd, "description_en", 5000), price, size_ml: size,
     gender: str(fd, "gender") || "unisex", concentration: str(fd, "concentration"), in_stock: fd.get("in_stock") === "on",
     characteristics: str(fd, "characteristics", 300).split(",").map((x) => x.trim()).filter(Boolean).slice(0, 8),
-    whatsapp_url: wa, external_url: ext, status: submit ? "pending_review" : "draft",
+    whatsapp_url: wa, external_url: ext, status: submit ? "published" : "draft",
   };
   let pid = id;
   if (id) {

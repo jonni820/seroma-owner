@@ -7,7 +7,7 @@ export default async function SellerLayout({ children, params }: { children: Rea
   await requireSeller(locale);
   const t = makeT(locale);
   const L = (p: string) => href(locale, p);
-  const items = [["/seller", "overview"], ["/seller/store", "store"], ["/seller/products", "products"], ["/seller/sales", "sales"], ["/seller/billing", "billing"], ["/seller/policies", "policies"]]
+  const items = [["/seller", "overview"], ["/seller/store", "store"], ["/seller/products", "products"], ["/seller/billing", "billing"]]
     .map(([p, k]) => ({ href: L(p), label: t(`seller.nav.${k}`) }));
   return (
     <div className="wrap grid gap-6 py-8 md:grid-cols-[220px_1fr]">

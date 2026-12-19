@@ -8,9 +8,9 @@ export default async function AdminLayout({ children, params }: { children: Reac
   const { locale } = await params;
   await requireAdmin(locale);
   const t = makeT(locale);
-  const keys = [["", "overview"], ["/sellers", "sellers"], ["/products", "products"], ["/payments", "payments"], ["/payment-methods", "paymentMethods"], ["/sales", "sales"],
-    ["/commissions", "commissions"], ["/announcements", "announcements"], ["/support", "support"], ["/moderation", "moderation"], ["/taxonomy", "taxonomy"],
-    ["/campaigns", "campaigns"], ["/policies", "policies"], ["/users", "users"], ["/analytics", "analytics"], ["/automation", "automation"], ["/audit", "audit"], ["/settings", "settings"]];
+  // SEROMA Ringkas: hanya menu yang perlu. Halaman lain masih wujud tetapi disembunyikan.
+  const keys = [["", "overview"], ["/payments", "payments"], ["/sellers", "sellers"], ["/products", "products"], ["/payment-methods", "paymentMethods"],
+    ["/announcements", "announcements"], ["/support", "support"], ["/policies", "policies"], ["/settings", "settings"]];
   return (
     <div className="wrap grid gap-6 py-8 md:grid-cols-[230px_1fr]">
       <aside><p className="serif mb-2 text-xl text-emerald">{t("common.nav.admin")}</p><SideNav items={keys.map(([p, k]) => ({ href: href(locale, `/admin${p}`), label: t(`admin.nav.${k}`) }))} /></aside>

@@ -134,7 +134,7 @@ export async function searchProducts(f: Filters): Promise<{ items: ProductCardDa
   return { items: await hydrate((data ?? []) as RawProduct[]), total: count ?? 0 };
 }
 
-export const SECTIONS = ["best_sellers", "community_favourites", "trending", "most_viewed", "new_arrivals", "editors_picks", "hidden_gems", "best_value"] as const;
+export const SECTIONS = ["community_favourites", "trending", "most_viewed", "new_arrivals", "editors_picks", "hidden_gems", "best_value"] as const;
 export type Section = (typeof SECTIONS)[number];
 
 /** Produk mengikut bahagian sorotan (7.x). Setiap bahagian guna asas tersendiri. */

@@ -36,7 +36,7 @@
     "how": "Cara Ia Berfungsi",
     "contact": "Hubungi",
     "faq": "Soalan Lazim",
-    "terms": "Terma & Syarat",
+    "terms": "Terma & Privasi",
     "privacy": "Dasar Privasi",
     "notShop": "SEROMA bukan kedai dalam talian. Pembelian, bayaran produk dan penghantaran dibuat terus dengan penjual.",
     "rights": "© {year} SEROMA Malaysia"
@@ -287,7 +287,7 @@
     "facebook": "Facebook",
     "website": "Laman web",
     "ssm": "No. pendaftaran perniagaan (SSM), jika ada",
-    "terms": "Saya telah membaca dan bersetuju dengan Terma & Syarat Penjual, Polisi Keahlian dan Polisi Komisen.",
+    "terms": "Saya bersetuju dengan Terma Penggunaan SEROMA.",
     "submit": "Daftar & jana invois RM10",
     "locationNote": "Hanya negeri, bandar dan daerah dipaparkan kepada awam."
   },
@@ -298,7 +298,7 @@
     },
     "how": {
       "title": "Cara Ia Berfungsi",
-      "body": "1. Teroka — cari wangian ikut nota, keluarga, majlis, bajet atau lokasi penjual.\n2. Fahami — baca piramid nota, karakter, ketahanan (dengan label sumber) dan ulasan komuniti.\n3. Hubungi — tekan butang WhatsApp atau pautan pembelian penjual.\n4. Beli terus — urusan bayaran dan penghantaran dibuat dengan penjual.\n\nUntuk penjual: daftar (RM10 untuk 12 bulan pertama), muat naik produk, laporkan jualan anda setiap tempoh, dan bayar komisen RM1 bagi setiap unit yang diluluskan."
+      "body": "1. Teroka — cari wangian ikut nota, keluarga, majlis, bajet atau lokasi penjual.\n2. Fahami — baca piramid nota, karakter, ketahanan (dengan label sumber) dan ulasan komuniti.\n3. Hubungi — tekan butang WhatsApp atau pautan pembelian penjual.\n4. Beli terus — urusan bayaran dan penghantaran dibuat dengan penjual.\n\nUntuk penjual: daftar, imbas QR dan bayar RM10 (12 bulan pertama), muat naik resit, dan kedai anda terus aktif. Tambah produk bila-bila masa. Pembaharuan RM20 setiap 12 bulan."
     },
     "contact": {
       "title": "Hubungi Kami",
@@ -306,7 +306,7 @@
     },
     "faq": {
       "title": "Soalan Lazim",
-      "body": "Adakah saya membeli daripada SEROMA?\nTidak. SEROMA ialah platform penemuan. Anda membeli terus daripada penjual.\n\nApakah 'Verified Seller-Reported Sales'?\nJumlah unit yang dilaporkan penjual dan telah disemak serta diluluskan SEROMA. Paparan, klik dan kegemaran tidak dikira sebagai jualan.\n\nBerapakah yuran penjual?\nRM10 untuk pendaftaran dan 12 bulan pertama, RM20 setiap pembaharuan 12 bulan, dan komisen RM1 bagi setiap unit jualan yang diluluskan. Tiada yuran bulanan.\n\nBilakah keahlian penjual aktif?\nSelepas SEROMA mengesahkan transaksi bank sebenar. Muat naik resit sahaja tidak mengaktifkan keahlian.\n\nApa berlaku jika keahlian tamat?\nAda tempoh tangguh 7 hari. Selepas itu, produk disembunyikan sehingga pembaharuan disahkan."
+      "body": "Adakah saya membeli daripada SEROMA?\nTidak. SEROMA ialah platform penemuan. Anda membeli terus daripada penjual.\n\nBerapakah yuran penjual?\nRM10 untuk pendaftaran dan 12 bulan pertama, dan RM20 setiap pembaharuan 12 bulan. Tiada yuran bulanan dan tiada komisen.\n\nBilakah kedai saya aktif?\nTerus selepas anda menghantar resit bayaran. Jika bayaran tidak dijumpai dalam akaun bank SEROMA, keahlian akan dibatalkan.\n\nPerlukah produk saya diluluskan?\nTidak. Produk terus dipaparkan sebaik anda tekan Terbitkan.\n\nApa berlaku jika keahlian tamat?\nAda tempoh tangguh 7 hari. Selepas itu, produk disembunyikan sehingga anda membayar pembaharuan."
     },
     "terms": {
       "title": "Terma & Syarat"

@@ -90,9 +90,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
               <p className="mt-1 text-sm text-gold">{t("common.brand.slogan")}</p>
               <p className="mt-1 text-sm opacity-80">{t("common.brand.tagline")}</p>
             </div>
-            <FooterCol title={t("common.footer.discover")} links={[[L("/explore"), t("common.nav.explore")], [L("/highlights/best_sellers"), t("common.highlights.best_sellers")], [L("/highlights/new_arrivals"), t("common.highlights.new_arrivals")], [L("/categories"), t("common.nav.categories")], [L("/brands"), t("common.nav.brands")], [L("/forum"), t("common.nav.forum")]]} />
+            <FooterCol title={t("common.footer.discover")} links={[[L("/explore"), t("common.nav.explore")], [L("/highlights/new_arrivals"), t("common.highlights.new_arrivals")], [L("/categories"), t("common.nav.categories")], [L("/brands"), t("common.nav.brands")], [L("/forum"), t("common.nav.forum")]]} />
             <FooterCol title={t("common.footer.company")} links={[[L("/about"), t("common.footer.about")], [L("/how-it-works"), t("common.footer.how")], [L("/become-seller"), t("common.nav.becomeSeller")], [L("/announcements"), t("common.nav.announcements")]]} />
-            <FooterCol title={t("common.footer.help")} links={[[L("/support"), t("common.nav.support")], [L("/faq"), t("common.footer.faq")], [L("/contact"), t("common.footer.contact")], [L("/terms"), t("common.footer.terms")], [L("/privacy"), t("common.footer.privacy")]]} />
+            <FooterCol title={t("common.footer.help")} links={[[L("/support"), t("common.nav.support")], [L("/faq"), t("common.footer.faq")], [L("/contact"), t("common.footer.contact")], [L("/terms"), t("common.footer.terms")]]} />
           </div>
           <div className="wrap border-t border-white/15 py-5 text-xs opacity-80">
             <p>{t("common.footer.notShop")}</p>
@@ -100,7 +100,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           </div>
         </footer>
         <CompareBar locale={locale} label={t("common.compare.open")} />
-        <CookieNotice text={t("common.cookie.text")} ok={t("common.cookie.ok")} decline={t("common.cookie.decline")} privacyHref={L("/privacy")} />
+        <CookieNotice text={t("common.cookie.text")} ok={t("common.cookie.ok")} decline={t("common.cookie.decline")} privacyHref={L("/terms")} />
         <Tracker />
       </body>
     </html>

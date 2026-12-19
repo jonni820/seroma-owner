@@ -38,8 +38,8 @@ do $$ begin update membership_invoices set amount = 1; perform pg_temp.ok((selec
 
 select submit_payment('membership', (select id from membership_invoices), (select id from payment_methods limit 1), 'REF001', current_date,
   '11111111-1111-1111-1111-111111111111/resit.jpg');
-select pg_temp.ok((select status::text from seller_profiles) = 'payment_review', 'muat naik resit -> payment_review');
-select pg_temp.ok((select expiry_date from seller_memberships) is null, 'muat naik resit TIDAK mengaktifkan keahlian');
+select pg_temp.ok((select status::text from seller_profiles) = 'active', 'RINGKAS: hantar resit -> aktif terus');
+select pg_temp.ok((select expiry_date from seller_memberships) = (current_date + interval '12 months')::date, 'RINGKAS: tamat tempoh = +12 bulan');
 do $$ begin perform submit_payment('membership', (select id from membership_invoices), (select id from payment_methods limit 1), 'REF002', current_date,
   '11111111-1111-1111-1111-111111111111/r2.jpg'); raise exception 'patut gagal'; exception when others then
   perform pg_temp.ok(sqlerrm = 'INVOICE_NOT_PAYABLE', 'penghantaran bayaran berganda dihalang'); end $$;
@@ -50,8 +50,8 @@ do $$ begin perform admin_review_payment((select id from payment_submissions), '
   perform pg_temp.ok(sqlerrm = 'ADMIN_2FA_REQUIRED', 'admin tanpa 2FA ditolak'); end $$;
 reset role; select pg_temp.as_user('22222222-2222-2222-2222-222222222222','aal2');
 select admin_review_payment((select id from payment_submissions), 'approved', 'Disemak dalam akaun bank');
-select pg_temp.ok((select status::text from seller_profiles) = 'active', 'aktif selepas admin sahkan');
-select pg_temp.ok((select expiry_date from seller_memberships) = (current_date + interval '12 months')::date, 'tamat tempoh = +12 bulan');
+select pg_temp.ok((select status::text from seller_profiles) = 'active', 'kekal aktif selepas admin sahkan duit masuk');
+select pg_temp.ok((select expiry_date from seller_memberships) = (current_date + interval '12 months')::date, 'sahkan tidak menambah tempoh berganda');
 do $$ begin perform admin_review_payment((select id from payment_submissions), 'approved'); raise exception 'patut gagal'; exception when others then
   perform pg_temp.ok(sqlerrm = 'ALREADY_REVIEWED', 'kelulusan berganda dihalang (idempotent)'); end $$;
 select pg_temp.ok((select count(*) from seller_financial_ledger where entry_type = 'membership_payment') = 1, 'lejar: satu rekod bayaran');
@@ -77,18 +77,24 @@ select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 select submit_payment('membership', (select id from membership_invoices where status = 'awaiting_payment'), (select id from payment_methods limit 1), 'REF003', current_date,
   '11111111-1111-1111-1111-111111111111/r3.jpg');
 reset role; select pg_temp.as_user('22222222-2222-2222-2222-222222222222','aal2');
-select admin_review_payment((select id from payment_submissions where status = 'pending'), 'approved');
 select pg_temp.ok((select expiry_date from seller_memberships) = (current_date + 7 + interval '12 months')::date, 'pembaharuan disambung dari tarikh tamat lama');
+select admin_review_payment((select id from payment_submissions where status = 'pending'), 'rejected', 'Tiada dalam bank');
+select pg_temp.ok((select expiry_date from seller_memberships) = current_date + 7, 'RINGKAS: Tolak memulihkan tarikh tamat lama');
+select pg_temp.ok((select status::text from membership_invoices where kind = 'renewal') = 'awaiting_payment', 'RINGKAS: invois dibuka semula selepas Tolak');
+reset role; select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
+select submit_payment('membership', (select id from membership_invoices where status = 'awaiting_payment'), (select id from payment_methods limit 1), 'REF004', current_date,
+  '11111111-1111-1111-1111-111111111111/r4.jpg');
+reset role; select pg_temp.as_user('22222222-2222-2222-2222-222222222222','aal2');
+select admin_review_payment((select id from payment_submissions where status = 'pending'), 'approved');
+select pg_temp.ok((select expiry_date from seller_memberships) = (current_date + 7 + interval '12 months')::date, 'bayar semula -> aktif semula');
 
 -- ---------- Produk & moderasi ----------
 reset role; select pg_temp.as_user('11111111-1111-1111-1111-111111111111');
 insert into products(seller_id, name, slug, price, size_ml, concentration, status, editor_pick, family_id)
   values (my_seller_id(), 'Kasturi Ujian', 'kasturi-ujian', 99, 50, 'EDP', 'published', true, (select id from fragrance_families where slug='musky'));
-select pg_temp.ok((select status::text from products) = 'pending_review' and not (select editor_pick from products), 'penjual tidak boleh terbit sendiri / set Editor''s Pick');
-reset role; select pg_temp.as_anon();
-select pg_temp.ok((select count(*) from products) = 0, 'produk belum disemak tidak kelihatan kepada awam');
-reset role; select pg_temp.as_user('22222222-2222-2222-2222-222222222222','aal2');
-select admin_moderate_product((select id from products), 'published');
+select pg_temp.ok((select status::text from products) = 'published' and not (select editor_pick from products), 'RINGKAS: produk terus terbit; penjual tidak boleh set Editor''s Pick');
+update products set name = 'Kasturi Ujian 2';
+select pg_temp.ok((select status::text from products) = 'published', 'RINGKAS: suntingan tidak perlu semakan semula');
 reset role; select pg_temp.as_anon();
 select pg_temp.ok((select count(*) from products) = 1, 'produk diterbitkan kelihatan kepada awam');
 select pg_temp.ok((select count(*) from seller_profiles) = 0, 'awam tidak boleh baca profil penjual (alamat peribadi)');

@@ -27,7 +27,7 @@ export default async function BecomeSeller({ params }: { params: Promise<{ local
       <p className="mt-3 max-w-2xl">{t("common.become.intro")}</p>
       <div className="card mt-6 bg-beige/40">
         <h2 className="serif text-2xl">{t("common.become.fees")}</h2>
-        <ul className="mt-2 list-disc space-y-1 pl-5">{["fee1", "fee2", "fee3", "fee4"].map((k) => <li key={k}>{t(`common.become.${k}`)}</li>)}</ul>
+        <ul className="mt-2 list-disc space-y-1 pl-5">{["fee1", "fee2", "fee4"].map((k) => <li key={k}>{t(`common.become.${k}`)}</li>)}</ul>
       </div>
       {!s.userId && <p className="notice mt-6">{t("common.become.loginFirst")} <Link href={L("/login?next=/become-seller")} className="underline">{t("common.nav.login")}</Link> · <Link href={L("/register")} className="underline">{t("common.nav.register")}</Link></p>}
       {s.sellerId && <p className="notice-ok mt-6">{t("common.become.already")} <Link href={L("/seller")} className="underline">{t("common.become.goDashboard")}</Link></p>}

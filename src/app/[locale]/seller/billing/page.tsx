@@ -24,7 +24,6 @@ export default async function Billing({ params }: { params: Promise<{ locale: st
   ]);
   const payable = [
     ...(mInv ?? []).filter((i) => i.status === "awaiting_payment").map((i) => ({ type: "membership", id: i.id, no: i.invoice_no, amount: i.amount, label: t(`common.status.${i.kind}`) })),
-    ...(cInv ?? []).filter((i) => ["awaiting_payment", "overdue"].includes(i.status)).map((i) => ({ type: "commission", id: i.id, no: i.invoice_no, amount: i.total, label: t("seller.billing.commissionInvoices") })),
   ];
   const hasOpen = (mInv ?? []).some((i) => ["awaiting_payment", "payment_review"].includes(i.status));
   const canRenew = !hasOpen && ["active", "grace_period", "expired"].includes(sp?.status ?? "");
@@ -63,7 +62,6 @@ export default async function Billing({ params }: { params: Promise<{ locale: st
       ))}
       {canRenew && <form action={requestRenewal}><button className="btn">{t("seller.billing.renew")}</button></form>}
       <section><h2 className="serif mb-2 text-2xl">{t("seller.billing.membershipInvoices")}</h2>{invTable(mInv ?? [])}</section>
-      <section><h2 className="serif mb-2 text-2xl">{t("seller.billing.commissionInvoices")}</h2>{invTable(cInv ?? [])}</section>
       <section><h2 className="serif mb-2 text-2xl">{t("seller.billing.history")}</h2>
         <div className="overflow-x-auto"><table className="table"><thead><tr><th>{t("common.common.date")}</th><th>{t("seller.billing.reference")}</th><th>{t("common.common.amount")}</th><th>{t("common.common.status")}</th></tr></thead>
           <tbody>{(subs ?? []).map((x) => <tr key={x.id}><td>{dateTime(x.created_at, locale)}</td><td>{x.reference}</td><td>{rm(x.amount)}</td><td><StatusTag status={x.status} label={t(`common.status.${x.status}`)} /></td></tr>)}

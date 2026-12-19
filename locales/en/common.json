@@ -36,7 +36,7 @@
     "how": "How It Works",
     "contact": "Contact",
     "faq": "FAQ",
-    "terms": "Terms & Conditions",
+    "terms": "Terms & Privacy",
     "privacy": "Privacy Policy",
     "notShop": "SEROMA is not an online shop. Purchases, product payments and delivery are arranged directly with sellers.",
     "rights": "© {year} SEROMA Malaysia"
@@ -287,7 +287,7 @@
     "facebook": "Facebook",
     "website": "Website",
     "ssm": "Business registration no. (SSM), if any",
-    "terms": "I have read and agree to the Seller Terms, Membership Policy and Commission Policy.",
+    "terms": "I agree to the SEROMA Terms of Use.",
     "submit": "Register & generate RM10 invoice",
     "locationNote": "Only state, city and district are shown publicly."
   },
@@ -298,7 +298,7 @@
     },
     "how": {
       "title": "How It Works",
-      "body": "1. Explore — find fragrances by notes, family, occasion, budget or seller location.\n2. Understand — read the note pyramid, characteristics, longevity (with source labels) and community reviews.\n3. Contact — tap the WhatsApp button or the seller's purchase link.\n4. Buy direct — payment and delivery are arranged with the seller.\n\nFor sellers: register (RM10 for the first 12 months), upload products, report your sales each period, and pay RM1 commission per approved unit."
+      "body": "1. Discover — find fragrances by note, family, occasion, budget or seller location.\n2. Understand — read the note pyramid, character, longevity (with source labels) and community reviews.\n3. Contact — tap the seller's WhatsApp or purchase link.\n4. Buy directly — payment and delivery are arranged with the seller.\n\nFor sellers: register, scan the QR and pay RM10 (first 12 months), upload the receipt, and your store is active right away. Add products anytime. Renewal is RM20 every 12 months."
     },
     "contact": {
       "title": "Contact Us",
@@ -306,7 +306,7 @@
     },
     "faq": {
       "title": "Frequently Asked Questions",
-      "body": "Do I buy from SEROMA?\nNo. SEROMA is a discovery platform. You buy directly from sellers.\n\nWhat is 'Verified Seller-Reported Sales'?\nUnits reported by sellers and reviewed and approved by SEROMA. Views, clicks and favourites are never counted as sales.\n\nWhat are the seller fees?\nRM10 for registration and the first 12 months, RM20 for each 12-month renewal, and RM1 commission per approved unit. No monthly fees.\n\nWhen does seller membership activate?\nAfter SEROMA verifies the actual bank transaction. Uploading a receipt alone does not activate membership.\n\nWhat happens when membership expires?\nThere is a 7-day grace period. After that, products are hidden until renewal is verified."
+      "body": "Do I buy from SEROMA?\nNo. SEROMA is a discovery platform. You buy directly from sellers.\n\nWhat are the seller fees?\nRM10 for registration and the first 12 months, and RM20 for each 12-month renewal. No monthly fees and no commission.\n\nWhen is my store active?\nRight after you submit your payment receipt. If the payment is not found in SEROMA's bank account, the membership is cancelled.\n\nDo my products need approval?\nNo. Products appear as soon as you press Publish.\n\nWhat happens when membership expires?\nThere is a 7-day grace period. After that, products are hidden until you pay the renewal."
     },
     "terms": {
       "title": "Terms & Conditions"

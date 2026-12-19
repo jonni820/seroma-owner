@@ -37,7 +37,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const order = sections.length ? sections.map((x) => x.key) : [];
   const stores = await getStores();
   const tax = await getTaxonomy();
-  const productSections: Section[] = ["best_sellers", "community_favourites", "trending", "new_arrivals", "hidden_gems", "editors_picks"];
+  const productSections: Section[] = ["community_favourites", "trending", "new_arrivals", "hidden_gems", "editors_picks"];
   const data = Object.fromEntries(await Promise.all(productSections.filter(on).map(async (k) => [k, await getSection(k, 8)] as const)));
   const bt = banner?.t?.find((x) => x.locale === locale) ?? banner?.t?.[0];
   const spotStore = spotlight?.store_id ? stores.find((x) => x.id === spotlight!.store_id) : stores[0];

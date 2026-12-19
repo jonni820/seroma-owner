@@ -36,7 +36,7 @@ export default async function Payments({ params }: { params: Promise<{ locale: s
             </div>
             <p className="mt-2 text-sm">{t("admin.payments.receipt")}: {urls.map((u, i) => u && <a key={i} href={u} target="_blank" rel="noopener" className="mr-2 underline">#{i + 1}</a>)}</p>
             <DecisionForm action={reviewPayment} hidden={{ id: p.id }} notesLabel={t("common.common.notes")} decisions={[
-              { value: "approved", label: t("admin.payments.approve"), cls: "btn-primary btn-sm" }, { value: "more_information_required", label: t("admin.payments.moreInfo") },
+              { value: "approved", label: t("admin.payments.approve"), cls: "btn-primary btn-sm" },
               { value: "rejected", label: t("admin.payments.reject"), cls: "btn-danger btn-sm" }]} />
           </li>);
       })}</ul>

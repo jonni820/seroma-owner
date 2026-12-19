@@ -78,10 +78,6 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           {raw.variants.length > 1 && <p className="mt-1 text-sm">{t("common.product.variants")}: {raw.variants.sort((a, b) => a.size_ml - b.size_ml).map((v) => `${v.size_ml}ml ${rm(v.price)}`).join(" · ")}</p>}
           <p className="mt-2 text-sm">{raw.in_stock ? <span className="tag-ok">{t("common.product.inStock")}</span> : <span className="tag-bad">{t("common.product.outOfStock")}</span>}
             {p.store && <span className="ml-2 text-soft">📍 {[p.store.district, p.store.city, p.store.state].filter(Boolean).join(", ")}</span>}</p>
-          <div className="mt-4 rounded-2xl border border-gold/60 bg-gold/10 p-4">
-            <p className="font-medium">✓ {t("common.product.verifiedSales")}: {t("common.product.units", { n: num(p.verified_units) })}</p>
-            <p className="mt-1 text-xs text-soft">{t("common.product.verifiedSalesNote")}</p>
-          </div>
           <div className="mt-4 flex flex-wrap gap-2">
             {raw.whatsapp_url && <a href={`/api/v1/go?p=${p.id}&k=whatsapp`} className="btn-primary" rel="nofollow">💬 {t("common.product.whatsapp")}</a>}
             {raw.external_url && <a href={`/api/v1/go?p=${p.id}&k=external`} className="btn" rel="nofollow noopener" target="_blank">↗ {t("common.product.external")}</a>}

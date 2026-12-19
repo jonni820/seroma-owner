@@ -26,14 +26,15 @@ Platform penemuan wangian tempatan Malaysia (Master Plan 5.2).
 2. **[docs/STATUS.md](docs/STATUS.md)** — apa yang siap, diuji, placeholder dan belum siap.
 3. **[docs/SENARAI-SEMAK-PEMILIK.md](docs/SENARAI-SEMAK-PEMILIK.md)** — perkara yang pemilik perlu tetapkan sebelum pelancaran.
 
-## Peraturan tetap (jangan ubah tanpa kelulusan pemilik)
+## Peraturan semasa: SEROMA Ringkas (keputusan pemilik, 19 Dis 2026)
 
-RM10 pendaftaran tahun pertama · RM20 pembaharuan setiap 12 bulan · RM1 komisen bagi setiap unit jualan yang diluluskan ·
-keahlian 12 bulan · tempoh tangguh 7 hari · jualan diisytiharkan penjual & disemak admin · paparan/klik/kegemaran bukan jualan ·
-muat naik resit tidak mengaktifkan keahlian.
+- Yuran penjual: RM10 tahun pertama, RM20 setiap pembaharuan. Keahlian 12 bulan, tempoh tangguh 7 hari.
+- Penjual **aktif terus** selepas hantar resit. Admin semak bank kemudian di **Admin → Duit Masuk**, dan "Tolak" membatalkan keahlian.
+- Produk terus diterbitkan, tanpa kelulusan admin. Admin masih boleh menyembunyikan produk.
+- **Tiada komisen** dan tiada laporan jualan. Kod lama masih ada tetapi dimatikan.
+- Satu halaman **Terma & Privasi** (`/terms`).
 
-Peraturan ini dikuatkuasa dalam **pangkalan data** (`seroma_fee()`, kekangan `membership_fee_rule`, `admin_review_payment()`),
-bukan hanya di skrin.
+Peraturan ini dikuatkuasa dalam pangkalan data (`supabase/migrations/20261219000010_seroma_ringkas.sql`).
 
 ## Untuk pembangun
 

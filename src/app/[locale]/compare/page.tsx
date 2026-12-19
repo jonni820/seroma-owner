@@ -30,7 +30,6 @@ export default async function Compare({ params, searchParams }: { params: Promis
     [t("common.product.top"), (i) => notesOf(rows[i], "top")], [t("common.product.middle"), (i) => notesOf(rows[i], "middle")], [t("common.product.base"), (i) => notesOf(rows[i], "base")],
     [t("common.product.usage"), (i) => rows[i].pu.map((u) => pick(locale, u.recommended_usage_categories.name_ms, u.recommended_usage_categories.name_en)).join(", ")],
     [t("common.product.concentration"), (i) => items[i].concentration], [t("common.product.location"), (i) => items[i].store ? `${items[i].store!.city}, ${items[i].store!.state}` : "—"],
-    [t("common.product.verifiedSales"), (i) => t("common.product.units", { n: num(items[i].verified_units) })],
   ];
   return (
     <div className="wrap py-8">

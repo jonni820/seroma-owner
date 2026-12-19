@@ -13,15 +13,12 @@ export default async function SellerHome({ params, searchParams }: { params: Pro
   const t = makeT(locale);
   const L = (p: string) => href(locale, p);
   const sb = await createClient();
-  const [{ data: sp }, { data: m }, { data: dash }, { data: anns }, { data: pendingPolicies }] = await Promise.all([
-    sb.from("seller_profiles").select("status, verification_status").eq("id", s.sellerId!).single(),
+  const [{ data: sp }, { data: m }, { data: dash }, { data: anns }] = await Promise.all([
+    sb.from("seller_profiles").select("status").eq("id", s.sellerId!).single(),
     sb.from("seller_memberships").select("start_date, expiry_date").eq("seller_id", s.sellerId!).maybeSingle(),
     sb.rpc("seller_dashboard", { p_days: days }),
     sb.from("announcements").select("id, t:announcement_translations(locale,title,body)").eq("audience", "sellers").eq("status", "published").order("publish_at", { ascending: false }).limit(3),
-    sb.from("policy_versions").select("id").eq("requires_reacceptance", true),
   ]);
-  const { data: accepted } = await sb.from("seller_policy_acceptances").select("policy_version_id").eq("seller_id", s.sellerId!);
-  const needAccept = (pendingPolicies ?? []).some((p) => !(accepted ?? []).some((a) => a.policy_version_id === p.id));
   const d = (dash ?? {}) as Record<string, number & { name: string; n: number }[]>;
   const today = todayMY();
   const left = m?.expiry_date ? daysBetween(today, m.expiry_date) : null;
@@ -30,7 +27,6 @@ export default async function SellerHome({ params, searchParams }: { params: Pro
   return (
     <div className="space-y-6">
       <h1 className="h1">{t("seller.overview.title")}</h1>
-      {needAccept && <p className="notice">{t("seller.overview.reacceptNotice")} <Link href={L("/seller/policies")} className="underline">→</Link></p>}
       {sp?.status && ["pending_payment", "payment_review"].includes(sp.status) && <p className="notice">{t("seller.overview.pendingNotice")} <Link href={L("/seller/billing")} className="underline">{t("seller.overview.payNow")}</Link></p>}
       {sp?.status === "grace_period" && <p className="notice-bad">{t("seller.overview.graceNotice", { d: date(graceEnd, locale) })} <Link href={L("/seller/billing")} className="underline">{t("seller.overview.payNow")}</Link></p>}
       {sp?.status === "expired" && <p className="notice-bad">{t("seller.overview.expiredNotice")} <Link href={L("/seller/billing")} className="underline">{t("seller.overview.payNow")}</Link></p>}
@@ -38,7 +34,6 @@ export default async function SellerHome({ params, searchParams }: { params: Pro
         <h2 className="serif mb-3 text-2xl">{t("seller.overview.membership")}</h2>
         <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
           <div><dt className="text-soft">{t("seller.overview.status")}</dt><dd><StatusTag status={sp?.status ?? ""} label={t(`common.status.${sp?.status}`)} /></dd></div>
-          <div><dt className="text-soft">{t("seller.overview.verification")}</dt><dd><StatusTag status={sp?.verification_status ?? ""} label={t(`common.status.${sp?.verification_status}`)} /></dd></div>
           <div><dt className="text-soft">{t("seller.overview.start")}</dt><dd>{date(m?.start_date, locale)}</dd></div>
           <div><dt className="text-soft">{t("seller.overview.expiry")}</dt><dd>{date(m?.expiry_date, locale)}</dd></div>
           <div><dt className="text-soft">{t("seller.overview.daysLeft")}</dt><dd>{left ?? "—"}</dd></div>
@@ -57,17 +52,7 @@ export default async function SellerHome({ params, searchParams }: { params: Pro
         </div>
         <p className="mt-2 text-xs text-soft">{t("seller.overview.clicksNote")}</p>
       </section>
-      <section>
-        <h2 className="serif mb-3 text-2xl">{t("seller.overview.financial")}</h2>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat label={t("seller.overview.declared")} value={num(d.declared_units)} />
-          <Stat label={t("seller.overview.approved")} value={num(d.approved_units)} />
-          <Stat label={t("seller.overview.accrued")} value={rm(d.commission_accrued)} />
-          <Stat label={t("seller.overview.outstanding")} value={rm(d.commission_outstanding)} />
-        </div>
-      </section>
-      <section className="grid gap-4 md:grid-cols-3">
-        <div className="card"><h3 className="mb-2 font-medium">{t("seller.overview.bestSelling")}</h3>{list(d.best_selling as unknown as { name: string; n: number }[])}</div>
+      <section className="grid gap-4 md:grid-cols-2">
         <div className="card"><h3 className="mb-2 font-medium">{t("seller.overview.mostViewed")}</h3>{list(d.top_viewed as unknown as { name: string; n: number }[])}</div>
         <div className="card"><h3 className="mb-2 font-medium">{t("seller.overview.mostFav")}</h3>{list(d.top_favourited as unknown as { name: string; n: number }[])}</div>
       </section>
