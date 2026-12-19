@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "SEROMA",
-    "slogan": "THE ART OF LOCAL FRAGRANCE",
+    "slogan": "Your Local Perfume Hub",
     "tagline": "Discover Local. Wear Identity.",
     "description": "Malaysia's local fragrance discovery platform. Explore brands, compare scent notes and contact sellers directly."
   },
@@ -42,7 +42,7 @@
     "rights": "© {year} SEROMA Malaysia"
   },
   "home": {
-    "heroTitle": "The art of Malaysian local fragrance",
+    "heroTitle": "Your Local Perfume Hub",
     "heroText": "Discover local brands, understand scent notes and reach sellers directly via WhatsApp or their own links.",
     "searchPlaceholder": "Search fragrances, brands or notes…",
     "search": "Search",

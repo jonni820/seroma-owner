@@ -47,7 +47,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="bg-emerald text-warm">
         <div className="wrap grid items-center gap-8 py-14 md:grid-cols-2">
           <div>
-            <p className="text-sm tracking-[0.3em] text-gold">{t("common.brand.slogan")}</p>
+            <p className="text-sm tracking-[0.3em] text-gold">SEROMA</p>
             <h1 className="h1 mt-3">{t("common.home.heroTitle")}</h1>
             <p className="mt-4 max-w-lg opacity-90">{t("common.home.heroText")}</p>
             {on("search") && (

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = makeT(locale);
   return {
     metadataBase: new URL(siteUrl()),
-    title: { default: `SEROMA — ${t("common.brand.slogan")}`, template: "%s · SEROMA" },
+    title: { default: `SEROMA: ${t("common.brand.slogan")}`, template: "%s · SEROMA" },
     description: t("common.brand.description"),
     icons: { icon: "/icon.svg" },
     openGraph: { siteName: "SEROMA", locale: locale === "en" ? "en_MY" : "ms_MY", type: "website" },

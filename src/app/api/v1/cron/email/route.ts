@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
     await sb.from("notification_delivery_logs").update({ status: "sending", attempts: r.attempts + 1 }).eq("id", r.id).eq("status", "queued");
     const p = (r.payload ?? {}) as { body?: string; link?: string; locale?: string };
     const link = p.link ? `${site}/${p.locale ?? "ms"}${p.link}` : site;
-    const html = `<div style="font-family:Georgia,serif;max-width:560px;margin:auto;color:#252923"><p style="letter-spacing:.3em;color:#173A30;font-size:20px">SEROMA</p><h2>${esc(r.subject ?? "")}</h2><p>${esc(p.body ?? "")}</p><p><a href="${esc(link)}" style="background:#173A30;color:#FAF8F2;padding:10px 18px;border-radius:999px;text-decoration:none">SEROMA</a></p><p style="font-size:12px;color:#5d6359">THE ART OF LOCAL FRAGRANCE</p></div>`;
+    const html = `<div style="font-family:Georgia,serif;max-width:560px;margin:auto;color:#252923"><p style="letter-spacing:.3em;color:#173A30;font-size:20px">SEROMA</p><h2>${esc(r.subject ?? "")}</h2><p>${esc(p.body ?? "")}</p><p><a href="${esc(link)}" style="background:#173A30;color:#FAF8F2;padding:10px 18px;border-radius:999px;text-decoration:none">SEROMA</a></p><p style="font-size:12px;color:#5d6359">YOUR LOCAL PERFUME HUB</p></div>`;
     try {
       const res = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: r.to_email, subject: r.subject, html }) });
       if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
