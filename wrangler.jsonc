@@ -7,5 +7,5 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
   "workers_dev": true,
-  "vars": { "SITE_URL": "https://seroma.farizunnaim.workers.dev" }
+  "vars": { "SITE_URL": "https://seroma.hubwangian.workers.dev" }
 }
