@@ -12,6 +12,7 @@ import { CookieNotice } from "@/components/CookieNotice";
 import { CompareBar } from "@/components/CompareToggle";
 import { Tracker } from "@/components/Tracker";
 import { LangSwitch } from "@/components/LangSwitch";
+import { siteUrl } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-cormorant", display: "swap" });
 const jost = Jost({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-jost", display: "swap" });
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = makeT(locale);
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    metadataBase: new URL(siteUrl()),
     title: { default: `SEROMA — ${t("common.brand.slogan")}`, template: "%s · SEROMA" },
     description: t("common.brand.description"),
     icons: { icon: "/icon.svg" },

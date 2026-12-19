@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { currentLocale, fail, ok, str, strOrNull, uploadFile, type Result } from "@/lib/actions-util";
 import { makeT } from "@/lib/i18n";
+import { siteUrl } from "@/lib/site";
 
 // ---------- Auth ----------
 export async function login(_: Result | null, fd: FormData): Promise<Result> {
@@ -21,7 +22,7 @@ export async function register(_: Result | null, fd: FormData): Promise<Result> 
   const password = String(fd.get("password") ?? "");
   if (password.length < 8) return { ok: false, message: makeT(loc)("common.auth.passwordRule") };
   const sb = await createClient();
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  const site = siteUrl();
   const { error } = await sb.auth.signUp({
     email: str(fd, "email", 200), password,
     options: { data: { full_name: str(fd, "full_name", 120), locale: loc }, emailRedirectTo: `${site}/auth/callback?next=/${loc}` },
@@ -39,7 +40,7 @@ export async function logout() {
 export async function requestReset(_: Result | null, fd: FormData): Promise<Result> {
   const sb = await createClient();
   const loc = await currentLocale();
-  await sb.auth.resetPasswordForEmail(str(fd, "email", 200), { redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/auth/callback?next=/${loc}/account/password` });
+  await sb.auth.resetPasswordForEmail(str(fd, "email", 200), { redirectTo: `${siteUrl()}/auth/callback?next=/${loc}/account/password` });
   return ok("common.auth.resetSent");
 }
 

@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import { cronAuthorized } from "@/lib/cron";
+import { siteUrl } from "@/lib/site";
 
 /**
  * Pemproses barisan e-mel (13.4: queued, retried, logged).
@@ -14,7 +15,7 @@ export async function POST(req: NextRequest) {
   if (qErr) return NextResponse.json({ error: qErr.message }, { status: 500 });
   const key = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM || "SEROMA <onboarding@resend.dev>";
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  const site = siteUrl();
   let sent = 0, failed = 0;
   for (const r of rows ?? []) {
     if (!key) { await sb.from("notification_delivery_logs").update({ status: "skipped", last_error: "RESEND_API_KEY not set" }).eq("id", r.id); continue; }
